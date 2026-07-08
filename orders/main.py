@@ -12,6 +12,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["Retry-After"],
 )
 
 # -------------------------------------------------------------
@@ -57,7 +58,7 @@ def check_rate_limit(client_id: str):
         raise HTTPException(
             status_code=429, 
             detail="Too Many Requests", 
-            headers={"Retry-After": str(max(1, retry_after))}
+            headers={"Retry-After": str(max(1, retry_after))},
         )
         
     # Record the current request timestamp
